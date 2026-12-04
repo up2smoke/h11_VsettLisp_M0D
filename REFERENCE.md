@@ -80,7 +80,10 @@ The **Dual-Motor** display icon (`Byte 5 Bit 5`) turns on automatically whenever
 
 ---
 
-## 5. S-Mode, Watchdog & ADC Settings
+## 5. Police Mode (S-Mode Protection), Watchdog & ADC Settings
+
+- **S-Mode:** Activates the unlocked `profile_S1`–`profile_S3` riding profiles.
+- **Police Mode:** Protects S-Mode — the scooter always boots locked in normal profiles (`profile_1`–`profile_3`), requires the hidden unlock sequence to enter S-Mode, supports instant exit via `ADC1 + ADC2` hold, and automatically reverts to locked mode on reboot or display watchdog timeout.
 
 ```lisp
 (define gear-key [1 2 3 2 3 2 3])
@@ -97,7 +100,7 @@ The **Dual-Motor** display icon (`Byte 5 Bit 5`) turns on automatically whenever
 | `adc2-active-low` | `1` | `1` = active-low brake input (`< adc-threshold` = pressed); `0` = active-high (`> adc-threshold` = pressed) |
 
 - **S-Mode Indicator:** Displayed via the **Cruise icon** (`Byte 3 Bit 2`).
-- **Display Watchdog:** If no valid display packet arrives for `> 4.0 s` after boot or `> 1.5 s` during operation, S-mode is forced OFF and the scooter falls back to locked `profile_3` (or stays at `0.0 A` if parked in Gear `0`).
+- **Display Watchdog (Police-Mode Fallback):** If no valid display packet arrives for `> 4.0 s` after boot or `> 1.5 s` during operation, S-mode is forced OFF and the scooter falls back to locked `profile_3` (or stays at `0.0 A` if parked in Gear `0`).
 
 ---
 

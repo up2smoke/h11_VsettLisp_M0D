@@ -2,7 +2,7 @@
 
 Extended VESC LispBM riding script (`Vsett_lisp_M0D.lisp`) for Dual-VESC e-scooters using a **Hitway H11 / H10** or **Ausom DT2 / DT2 Pro** display.
 
-Built on [aka13-404/VSETT-LISP](https://github.com/aka13-404/VSETT-LISP), it keeps the classic gear-combo S-mode unlock while adding safety watchdogs, Park mode motor locking, live front/rear power splitting, traction control, real-time display indicators, and rock-solid UART/CAN handling.
+Built on [aka13-404/VSETT-LISP](https://github.com/aka13-404/VSETT-LISP), it keeps the classic gear-combo **Police Mode** (protecting S-mode unlock) while adding instant Throttle+Brake exit, safety watchdogs, Park mode motor locking, live front/rear power splitting, traction control, real-time display indicators, and rock-solid UART/CAN handling.
 
 ---
 
@@ -10,10 +10,10 @@ Built on [aka13-404/VSETT-LISP](https://github.com/aka13-404/VSETT-LISP), it kee
 
 | Area | Original (`VSETT-LISP`) | `Vsett_lisp_M0D.lisp` |
 |---|---|---|
-| **S-Mode Unlock** | Gear sequence `1-2-3-2-3-2-3` + light ON | Same `gear-key` + display light button; gear history resets on unlock/exit/watchdog |
-| **S-Mode Profiles & Exit** | `profile_S2` & `profile_S3`; Gear 1 exits | Adds `profile_S1` (Gears 1–3); exits via **Throttle + Brake** hold (`0.25 s`) |
+| **Police Mode (S-Mode Protection)** | Gear sequence `1-2-3-2-3-2-3` + light ON | Protects S-mode: boots locked, same `gear-key` + display light unlock; gear history resets on unlock/exit/watchdog |
+| **S-Mode Profiles & Instant Exit** | `profile_S2` & `profile_S3`; Gear 1 exits | Adds `profile_S1` (Gears 1–3); instant Police-Mode exit via **Throttle + Brake** hold (`0.25 s`) |
 | **Park Mode (`P`)** | Not handled | Gear `0` (`P`) locks both Master and Slave motors (`0.0 A`) |
-| **Display Watchdog** | None | Forces S-mode OFF and falls back to locked `profile_3` on display packet loss |
+| **Display Watchdog** | None | Police-Mode fallback: forces S-mode OFF and reverts to locked `profile_3` on display packet loss |
 | **Dual-Motor Split** | Fixed current on both motors | Live **Rear (`P12`)** and **Front (`P11`)** current scaling (`0–100 %`) via display |
 | **Traction Control** | Not supported | Live `adc-tc` toggle (`ON`/`OFF`) via display `P17` |
 | **P06 / P07 & Speed** | Static `p06`/`p07`; negative speed underflow | Dynamic `p06` / `p07` sync from display; speed clamped `>= 0` |

@@ -49,7 +49,8 @@
 (define p07 30) ;Should be same as magnets in vesc
 (define speed-factor (/ (* p07 1.52069) (* p06 3.1415 0.0254)))
 
-;;; S-Mode Settings
+;;; Police Mode & S-Mode Settings
+;;; Police Mode protects S-mode (boots locked, hidden unlock combo, instant ADC1+ADC2 exit, watchdog fallback)
 ;;; Combo to unlock S-mode when turning light ON via the display light button
 (define gear-key [1 2 3 2 3 2 3])
 (define adc-threshold 1.2)         ; ADC2 threshold for "pressed"
